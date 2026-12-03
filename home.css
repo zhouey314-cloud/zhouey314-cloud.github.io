@@ -787,7 +787,15 @@
   color:#f1f2e7;
   padding-top:90px;
   position:relative;
-  overflow:hidden
+  /* overflow:hidden made this fragment a scroll container, so a smooth
+     in-page jump to #contact was cancelled and the viewport stayed on the
+     garden. clip still contains the forest wash without that scrollport. */
+  overflow:clip;
+  /* Root scroll-padding parks the section ~110px down, which leaves the
+     previous section's last line in the gap above the fixed header. Cancelling
+     that padding puts the contact surface at the top of the viewport; the
+     section padding keeps the heading below the header. */
+  scroll-margin-top:-110px
 }
 .garden-contact:before {
   content:'';

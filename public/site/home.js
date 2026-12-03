@@ -489,6 +489,25 @@
   const request = () => { if (!frame) frame = requestAnimationFrame(update); };
   addEventListener('scroll', request, { passive: true }); addEventListener('resize', request, { passive: true });
   addEventListener('pageshow', request); addEventListener('hashchange', request); update();
+  // The native fragment scroll is correct only when it is instant: smooth
+  // scrolling to #contact is cancelled, so the garden stays on screen. Force
+  // the instant path for this one target; scroll-margin still clears the header.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href="#contact"]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    document.documentElement.style.scrollBehavior = 'auto';
+    setTimeout(() => { document.documentElement.style.scrollBehavior = ''; });
+  }, true);
+  const revealContact = () => {
+    if (location.hash !== '#contact') return;
+    document.getElementById('contact')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+  if (location.hash === '#contact') {
+    revealContact();
+    addEventListener('load', revealContact, { once: true });
+    addEventListener('pageshow', revealContact);
+  }
+  addEventListener('hashchange', revealContact);
   const copy = document.querySelector('[data-copy-email]');
   const feedback = document.querySelector('[data-copy-feedback]');
   copy?.addEventListener('click', async () => {
