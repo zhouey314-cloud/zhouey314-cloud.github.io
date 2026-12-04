@@ -31,6 +31,13 @@
 .project-demo-scope {font-size:11px;line-height:1.9;color:#4b5b42;max-width:480px;margin-top:17px}
 .project-demo-scope strong {font-weight:500;color:#31432b}
 .garden-home .project-boundary {margin-top:9px}
+.project-check {max-width:520px;margin-top:22px}
+.project-check .project-demo-scope {margin-top:16px}
+.project-check .project-demo-scope:first-child {margin-top:0}
+.project-check-list {margin:2px 0 0;padding:0 0 0 1.15em}
+.project-check-list li {font-size:11px;line-height:1.9;color:#4b5b42}
+.project-check .project-entry {margin-top:2px}
+.project-check .project-boundary {margin-top:2px}
 .geo-contributions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:40px}
 .geo-contributions article {border-top:1px solid #ced7c34d;padding-top:23px}
 .geo-contributions article>span {font-size:10px;color:#d6dfc9;letter-spacing:.06em}

@@ -30,4 +30,17 @@
   matchMedia("(min-width: 761px)").addEventListener("change", () => close());
   window.addEventListener("pageshow", () => close());
   document.documentElement.classList.add("nav-ready");
+  // #contact sits past a long smooth scroll. With the negative scroll-margin
+  // that clears the fixed header, that animation never arrives and the
+  // viewport stays on the garden. Instant scrolling uses the same margin.
+  if (location.hash === "#contact") {
+    document.documentElement.style.scrollBehavior = "auto";
+    window.addEventListener(
+      "load",
+      () => {
+        document.documentElement.style.scrollBehavior = "";
+      },
+      { once: true },
+    );
+  }
 })();

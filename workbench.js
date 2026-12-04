@@ -20,10 +20,22 @@ selectWorkspace(location.hash.slice(1));
 
 // Keep the movie URL inert until explicit playback intent, independently of
 // React. preload=none is only a hint and Linux WebKit can otherwise fetch it.
+// Focusing the player scrolls it into view. On a short window that slide puts
+// the section title through the sticky header, so focus must not scroll and a
+// play-triggered scroll is pulled back only while the title still intersects
+// the header (not after the visitor has scrolled past it).
+function keepVideoHeadingClear(){
+ const header=document.querySelector('.site-header'),heading=document.getElementById('video-heading');
+ if(!header||!heading)return;
+ const headerBox=header.getBoundingClientRect(),titleBox=heading.getBoundingClientRect();
+ if(titleBox.bottom<=headerBox.top||titleBox.top>=headerBox.bottom)return;
+ window.scrollBy(0,titleBox.top-(headerBox.bottom+12));
+}
+document.querySelector('#studio-video')?.addEventListener('play',()=>requestAnimationFrame(keepVideoHeadingClear));
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-start-video]');if(!button)return;
  const video=button.closest('.film-player').querySelector('video'),source=video.querySelector('source');
  if(!source.hasAttribute('src')){source.src=source.dataset.src;video.preload='metadata';video.load();}
- video.focus();
- video.play().catch(error=>{console.error('Workbench playback failed:',error);const status=button.closest('.film-stage').querySelector('[data-video-status]');status.textContent='视频播放失败，可使用下载原片或刷新页面重试。';status.dataset.error='true';});
+ video.focus({preventScroll:true});
+ video.play().then(()=>requestAnimationFrame(keepVideoHeadingClear)).catch(error=>{console.error('Workbench playback failed:',error);const status=button.closest('.film-stage').querySelector('[data-video-status]');status.textContent='视频播放失败，可使用下载原片或刷新页面重试。';status.dataset.error='true';});
 });
